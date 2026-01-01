@@ -1,9 +1,10 @@
+
 import { INITIAL_STATS } from '../constants';
 import { UserStats } from '../types';
 
 /**
  * Local Storage-based Authentication System.
- * Replaces Firebase to ensure offline functionality and zero external dependencies.
+ * Manages user identity and session state locally for offline functionality.
  */
 
 const STORAGE_KEY = 'questlens_user_profile';
@@ -27,7 +28,6 @@ export const registerUser = async (email: string, pass: string, username: string
 };
 
 export const loginUser = async (email: string, pass: string) => {
-  // Simple check for existence of a local profile
   const saved = localStorage.getItem(STORAGE_KEY);
   if (!saved) throw new Error("No profile found. Please register.");
   
@@ -45,8 +45,8 @@ export const logoutUser = async () => {
 };
 
 export const resetPassword = async (email: string) => {
-  // Mock reset
-  console.log(`Password reset link "sent" to ${email}`);
+  // Local implementation: notify user to check simulated inbox
+  console.log(`Password reset link simulated for ${email}`);
 };
 
 export const ensureUserProfile = async (user: any) => {

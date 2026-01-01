@@ -1,26 +1,2 @@
 
-{
-  "rules": {
-    "chats": {
-      "$chatId": {
-        ".read": "auth != null && $chatId.contains(auth.uid)",
-        ".write": "auth != null && $chatId.contains(auth.uid)"
-      }
-    },
-    "duel_lobby": {
-      ".read": "auth != null",
-      ".write": "auth != null",
-      "$userId": {
-        ".write": "auth != null && auth.uid === $userId"
-      }
-    },
-    "matches": {
-      "$matchId": {
-        ".read": "auth != null && $matchId.contains(auth.uid)",
-        ".write": "auth != null && $matchId.contains(auth.uid)"
-      }
-    },
-    ".read": false,
-    ".write": false
-  }
-}
+{}
