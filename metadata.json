@@ -1,0 +1,9 @@
+{
+  "name": "QUEST LENS - CLEAN",
+  "description": "A warm, AI-powered neighborhood discovery game that makes exploring your world fun and educational.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

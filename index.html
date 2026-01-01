@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Quest Lens</title>
+    
+    <!-- Resource Hints -->
+    <link rel="preconnect" href="https://image.pollinations.ai" />
+    <link rel="preconnect" href="https://api.dicebear.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" as="style" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: 'var(--bg-main)',
+              surface: 'var(--bg-surface)',
+              // "Deep Obsidian" Spectrum Palette - Tuned for High Visibility
+              discovery: {
+                50: '#022c22',  // Deep Teal
+                100: '#064e3b', // Dark Teal
+                500: '#34d399', // Bright Emerald (Text)
+                600: '#10b981', // Standard Emerald (UI Elements)
+              },
+              creation: {
+                50: '#2e1065',  // Deep Violet
+                100: '#581c87', // Dark Violet
+                500: '#d8b4fe', // Pastel Violet (Text) - Lighter for readability
+                600: '#a855f7', // Standard Violet
+              },
+              challenge: {
+                50: '#450a0a',  // Deep Red
+                100: '#7f1d1d', // Dark Red
+                500: '#fca5a5', // Pastel Red (Text) - Lighter for readability
+                600: '#ef4444', // Standard Red
+              },
+              learning: {
+                50: '#431407',  // Deep Orange
+                100: '#7c2d12', // Dark Orange
+                500: '#fcd34d', // Bright Amber (Text)
+                600: '#f59e0b', // Standard Amber
+              },
+              // Primary is Electric Indigo - Vibrant & Clear
+              primary: '#818cf8', // Indigo 400 - Better text contrast than 500
+              primaryDark: '#6366f1', // Indigo 500 - For backgrounds
+              secondary: '#94a3b8', // Slate 400
+              txt: {
+                main: 'var(--text-main)',
+                sub: 'var(--text-sub)',
+                dim: 'var(--text-dim)',
+                inv: 'var(--text-inv)',
+              },
+              ln: {
+                base: 'var(--border-base)',
+              }
+            },
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'sans-serif'],
+            },
+            borderRadius: {
+              '4xl': '2rem',
+              '5xl': '2.5rem',
+            },
+            boxShadow: {
+              'soft': '0 20px 40px -15px rgba(0, 0, 0, 0.7)', 
+              'glow': '0 0 25px rgba(129, 140, 248, 0.25)', // Indigo Glow
+              'card': '0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.1)',
+            },
+            backgroundImage: {
+              'glass': 'linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <style>
+      :root {
+        --sat: env(safe-area-inset-top, 0px);
+        --sab: env(safe-area-inset-bottom, 0px);
+        
+        /* THEME: Deep Obsidian & Indigo - High Contrast Text */
+        
+        /* Backgrounds */
+        --bg-main: #020617; /* Slate 950 - Richer than black */
+        --bg-surface: #0f172a; /* Slate 900 - Subtle distinction */
+        
+        /* Typography - Maximum Visibility */
+        --text-main: #ffffff; /* Pure White - Maximum Contrast */
+        --text-sub: #cbd5e1; /* Slate 300 - Very high readability for body text */
+        --text-dim: #94a3b8; /* Slate 400 - Clearly visible but distinct hierarchy */
+        --text-inv: #0f172a; /* Inverted text for light buttons */
+        
+        /* Borders - Minimalist but defined */
+        --border-base: #1e293b; /* Slate 800 */
+        
+        /* Glass Effects */
+        --glass: rgba(15, 23, 42, 0.7);
+        --glass-heavy: rgba(15, 23, 42, 0.9);
+      }
+
+      .pt-safe { padding-top: max(var(--sat), 16px); }
+      .pb-safe { padding-bottom: max(var(--sab), 16px); }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overscroll-behavior-y: none;
+      }
+      
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      * { 
+        transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                    color 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
+      }
+
+      .spectrum-card {
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--border-base);
+      }
+
+      /* Sophisticated Mesh Gradient - Darker for text pop */
+      .mesh-gradient {
+        background-color: #020617;
+        background-image: 
+          radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0, transparent 50%), 
+          radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.08) 0, transparent 50%), 
+          radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.08) 0, transparent 50%), 
+          radial-gradient(at 0% 100%, rgba(79, 70, 229, 0.08) 0, transparent 50%);
+      }
+      
+      input::placeholder, textarea::placeholder {
+        color: var(--text-dim);
+      }
+      
+      /* Smooth Image Loading */
+      img {
+        transition: opacity 0.5s ease-in-out;
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react/": "https://esm.sh/react@19.0.0/",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/": "https://esm.sh/react-dom@19.0.0/",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client?deps=react@19.0.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.475.0?deps=react@19.0.0",
+    "zustand": "https://esm.sh/zustand@5.0.3?deps=react@19.0.0",
+    "@google/genai": "https://esm.sh/@google/genai@1.34.0"
+  }
+}
+</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
